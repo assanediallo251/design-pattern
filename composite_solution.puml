@@ -1,0 +1,30 @@
+@startuml
+skinparam style strictuml
+title Composite Pattern - Avec le pattern
+
+interface OrderComponent <<sealed>> {
+    + getPrice(): double
+}
+
+class Product <<record>> {
+    - String name
+    - double price
+    + getPrice(): double
+}
+
+class Box <<record>> {
+    - String name
+    - List<OrderComponent> children
+    + getPrice(): double
+}
+
+OrderComponent <|.. Product
+OrderComponent <|.. Box
+Box "1" o-- "*" OrderComponent
+
+class Client {
+    + main(String[] args)
+}
+
+Client --> OrderComponent
+@enduml

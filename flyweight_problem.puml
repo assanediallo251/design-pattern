@@ -1,0 +1,23 @@
+@startuml
+skinparam style strictuml
+title Flyweight Pattern - Sans le pattern
+
+class Tree <<record>> {
+    - int x
+    - int y
+    - String name
+    - String color
+    - String texture
+    + draw()
+}
+
+class Forest {
+    - List<Tree> trees
+    + plantTree(int x, int y, String name, String color, String texture)
+    + drawForest()
+    + getTreeCount(): int
+    + main(String[] args)
+}
+
+Forest "1" *-- "*" Tree
+@enduml

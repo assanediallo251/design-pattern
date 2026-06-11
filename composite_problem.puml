@@ -1,0 +1,27 @@
+@startuml
+skinparam style strictuml
+title Composite Pattern - Sans le pattern
+
+class Client {
+    + main(String[] args)
+}
+
+class Product <<record>> {
+    - String name
+    - double price
+}
+
+class Box {
+    - String name
+    - List<Product> products
+    - List<Box> boxes
+    + addProduct(Product product)
+    + addBox(Box box)
+    + calculateBoxTotal()
+}
+
+Client --> Product
+Client --> Box
+Box "1" o-- "*" Product
+Box "1" o-- "*" Box
+@enduml

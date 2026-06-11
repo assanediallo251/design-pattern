@@ -1,0 +1,20 @@
+@startuml
+skinparam style strictuml
+title Flyweight Pattern - Problème éditeur de texte
+
+class Character {
+    - char symbol
+    - String fontName
+    - int fontSize
+    - String color
+    - boolean isBold
+}
+
+class Document {
+    - List<Character> content
+    + addCharacter(Character character)
+    + render()
+}
+
+Document "1" *-- "*" Character
+@enduml

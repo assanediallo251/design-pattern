@@ -1,0 +1,26 @@
+@startuml
+skinparam style strictuml
+title Composite Pattern - Problème système de fichiers
+
+class Client {
+    + listContent()
+}
+
+class File {
+    - String name
+    - long size
+}
+
+class Folder {
+    - String name
+    - List<File> files
+    - List<Folder> folders
+    + listContent()
+    + calculateSize()
+}
+
+Client --> File
+Client --> Folder
+Folder "1" o-- "*" File
+Folder "1" o-- "*" Folder
+@enduml

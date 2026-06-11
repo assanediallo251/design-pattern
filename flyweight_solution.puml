@@ -1,0 +1,43 @@
+@startuml
+skinparam style strictuml
+title Flyweight Pattern - Avec le pattern
+
+class TreeType <<record>> {
+    - String name
+    - String color
+    - String texture
+    + draw(int x, int y)
+}
+
+class Tree <<record>> {
+    - int x
+    - int y
+    - TreeType type
+    + draw()
+}
+
+class TreeFactory {
+    - {static} Map<TreeKey, TreeType> treeTypes
+    + {static} getTreeType(String name, String color, String texture): TreeType
+    + {static} getNumberOfUniqueTreeTypes(): int
+}
+
+class TreeKey <<record>> {
+    - String name
+    - String color
+    - String texture
+}
+
+class Forest {
+    - List<Tree> trees
+    + plantTree(int x, int y, String name, String color, String texture)
+    + drawForest()
+    + getTreeCount(): int
+    + main(String[] args)
+}
+
+Forest "1" *-- "*" Tree
+Tree "*" o-- "1" TreeType
+TreeFactory ..> TreeType
+TreeFactory ..> TreeKey
+@enduml
