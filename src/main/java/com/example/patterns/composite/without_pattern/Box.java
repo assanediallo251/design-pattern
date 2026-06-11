@@ -4,24 +4,24 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public final class Box {
+final class Box {
     private final String name;
     private final List<Product> products = new ArrayList<>();
     private final List<Box> boxes = new ArrayList<>();
 
-    public Box(String name) {
+    Box(String name) {
         this.name = Objects.requireNonNull(name, "name");
     }
 
-    public void addProduct(Product product) {
+    void addProduct(Product product) {
         products.add(Objects.requireNonNull(product, "product"));
     }
 
-    public void addBox(Box box) {
+    void addBox(Box box) {
         boxes.add(Objects.requireNonNull(box, "box"));
     }
 
-    public double calculateBoxTotal() {
+    double calculateBoxTotal() {
         var total = 0.0;
         for (var product : products) {
             total += product.price();

@@ -1,7 +1,7 @@
 package com.example.patterns.composite.without_pattern;
 
-public class Client {
-    public static void main(String[] args) {
+class Client {
+    static void main(String[] args) {
         var laptop = new Product("Laptop", 1200.0);
         var mouse = new Product("Mouse", 25.0);
         var keyboard = new Product("Keyboard", 75.0);

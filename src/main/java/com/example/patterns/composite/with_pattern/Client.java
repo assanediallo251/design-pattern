@@ -2,8 +2,8 @@ package com.example.patterns.composite.with_pattern;
 
 import java.util.List;
 
-public class Client {
-    public static void main(String[] args) {
+class Client {
+    static void main(String[] args) {
         System.out.println("\n--- Composite Pattern: Avec le pattern ---");
 
         var laptop = new Product("Laptop", 1200.0);
